@@ -54,3 +54,24 @@ JaCoCo-ийн Line Coverage 100% байгаа нь тестүүд бүх мөр�
 - [Maven verify гаралт](results/mvn-verify-start.txt)
 - [JaCoCo CSV](results/jacoco-start.csv)
 - [PIT-ийн бүтэн гаралт](results/pit-start.txt)
+
+## A. Амьд үлдсэн мутантуудын ангилал
+
+| Метод, мөр | `SURVIVED` мутаци | Тоо | Ангилал | Үндэслэл ба хийх шалгалт |
+|---|---|---:|---|---|
+| `letterGrade`, 20 | `changed conditional boundary` ×2 | 2 | Тест дутуу | Оролтын хязгаарыг өөрчлөхөд `0` эсвэл `100` дээр зан төлөв ялгарна. `0 → F`, `100 → A` гэж шалгана. |
+| `letterGrade`, 23 | `changed conditional boundary`, comparison check → `true` / `false`, return → `""` | 4 | Тест дутуу | А дүнгийн нөхцөл эсвэл буцаах утга өөрчлөгдвөл үр дүн ялгарна. `90 → A`, `89.99 → B` гэж шалгана. |
+| `letterGrade`, 24 | `changed conditional boundary`, comparison check → `true` / `false`, return → `""` | 4 | Тест дутуу | B дүнгийн нөхцөл эсвэл буцаах утга өөрчлөгдвөл үр дүн ялгарна. `80 → B`, `79.99 → C` гэж шалгана. |
+| `letterGrade`, 25 | `changed conditional boundary`, comparison check → `true` / `false`, return → `""` | 4 | Тест дутуу | C дүнгийн нөхцөл эсвэл буцаах утга өөрчлөгдвөл үр дүн ялгарна. `70 → C`, `69.99 → D` гэж шалгана. |
+| `letterGrade`, 26 | `changed conditional boundary`, comparison check → `true` / `false`, return → `""` | 4 | Тест дутуу | D дүнгийн нөхцөл эсвэл буцаах утга өөрчлөгдвөл үр дүн ялгарна. `60 → D`, `59.99 → F` гэж шалгана. |
+| `letterGrade`, 27 | return → `""` | 1 | Тест дутуу | Хоосон мөр нь `F`-ээс ялгаатай ч `assertNotNull`-ийг давна. `F` утгыг яг шалгана. |
+| `gpa`, 36 | `Changed switch default to be first case` | 1 | Тест дутуу | `F` дүн default салаагаар 0 оноо өгөх ёстой. Зөвхөн `F` дүнтэй массивын голч `0.0` гэдгийг шалгана. |
+| `gpa`, 38 | `Replaced double addition with subtraction` | 1 | Тест дутуу | B дүн голчид `+3` нэмэх ёстой. Зөвхөн B дүнтэй массивын голчийг `3.0` гэж шалгана. |
+| `gpa`, 40 | `Replaced double addition with subtraction` | 1 | Тест дутуу | D дүн голчид `+1` нэмэх ёстой. Зөвхөн D дүнтэй массивын голчийг `1.0` гэж шалгана. |
+| `gpa`, 44 | return → `0.0d` | 1 | Тест дутуу | Тэгээс их хүлээгдэж буй голчийг `0.0`-оос ялгахын тулд тооцоолсон голчийг яг шалгана. |
+| `scholarship`, 48 | `changed conditional boundary` ×2, comparison check → `true` ×1 | 3 | Тест дутуу | Оролтын шалгалт өөрчлөгдвөл зөв буюу буруу оролтыг хүлээж авах эсэх ялгарна. GPA `0`, `4`, кредит `0` болон буруу оролтуудыг тусад нь шалгана. |
+| `scholarship`, 51 | equality check → `true` / `false` | 2 | Тест дутуу | Зөрчилтэй үед 0%, ижил GPA ба кредиттэй зөрчилгүй үед эерэг хувь гарах ёстой. Хоёр оролтын үр дүнг яг шалгана. |
+| `scholarship`, 52 | `changed conditional boundary` ×2, comparison check → `true` ×2 / `false` ×2, return → `0` | 7 | Тест дутуу | GPA `3.8`, кредит `15` дээр 100% гарах ёстой. GPA эсвэл кредитийг дангаар нь босгоос доогуур болгож, доод шатны хувийг яг шалгана. |
+| `scholarship`, 53 | `changed conditional boundary` ×2, comparison check → `true` ×2 / `false` ×2, return → `0` | 7 | Тест дутуу | GPA `3.4`, кредит `12` дээр 70% гарах ёстой. GPA эсвэл кредитийг дангаар нь босгоос доогуур болгож, доод шатны хувийг яг шалгана. |
+| `scholarship`, 54 | `changed conditional boundary`, comparison check → `true` / `false`, return → `0` | 4 | Тест дутуу | GPA `3.0` дээр 50%, түүнээс доош 0% гарах ёстой. Хоёр талын үр дүнг яг шалгана. |
+| **Нийт** | | **46** | | |
